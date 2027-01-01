@@ -1,0 +1,192 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Icon } from 'astro-icon/components';
+
+const features = [
+  { icon: 'lucide:upload-cloud', title: 'رفع بكل الامتدادات', text: 'ارفع مستنداتك وصورك وفيديوهاتك وملفاتك المضغوطة وحتى تطبيقات APK، دون قيود على نوع الملف.' },
+  { icon: 'lucide:link-2', title: 'مشاركة بروابط خاصة', text: 'أنشئ رابط مشاركة لأي ملف وأرسله لمن تريد. أنت من يقرر متى تشارك ومتى توقف الرابط.' },
+  { icon: 'lucide:shield-check', title: 'أمان يحمي حسابك', text: 'اتصال مشفر HTTPS، كلمات مرور مجزأة، وكابتشا Cloudflare ضد التسجيلات الوهمية والمحاولات الآلية.' },
+];
+const useCases = [
+  { icon: 'lucide:graduation-cap', title: 'للطلبة', text: 'احفظ دروسك وبحوثك في مكان واحد، وشارك ملفاً مع زملائك برابط واحد بدل إرساله مرات كثيرة.' },
+  { icon: 'lucide:briefcase', title: 'لأصحاب المشاريع الصغيرة', text: 'سلّم ملفات العملاء والتصاميم والفواتير بروابط نظيفة، واحتفظ بنسخة منظمة من كل أعمالك.' },
+  { icon: 'lucide:smartphone', title: 'لملفات الهاتف', text: 'حرّر مساحة هاتفك بنقل الصور والفيديوهات الكبيرة إلى نيبولا، ونزّلها متى احتجتها.' },
+];
+const testimonials = [
+  { name: 'يوسف م.', role: 'طالب جامعي', text: 'أرفع محاضراتي وملفات المشاريع وأشاركها مع فريقي برابط واحد. الواجهة عربية وبسيطة، ولم أحتج أي شرح لأبدأ.' },
+  { name: 'سارة ب.', role: 'مصممة مستقلة', text: 'أسلّم ملفات التصميم للعملاء عبر روابط نيبولا. أتحكم في كل رابط، وأوقفه بعد التسليم إن أردت.' },
+  { name: 'عمر ح.', role: 'صاحب متجر صغير', text: 'أحتفظ بنسخ من فواتيري وصور منتجاتي في مكان واحد، وأصل إليها من الهاتف والحاسوب دون تعقيد.' },
+];
+const plans = [
+  { name: 'المجانية', price: '0 درهم', period: 'للأبد', cta: 'ابدأ مجاناً', featured: false, points: ['مساحة تخزين للبدء', 'رفع كل امتدادات الملفات', 'روابط مشاركة خاصة', 'واجهة عربية كاملة'] },
+  { name: 'الموسعة', price: 'قريباً', period: 'قيد الإعداد', cta: 'اطلب إشعاري عند الإطلاق', featured: true, points: ['مساحة أكبر بكثير', 'حدود رفع أعلى', 'أولوية في الدعم', 'مزايا إضافية للمشاركة'] },
+];
+---
+<Layout title="نيبولا — تخزين سحابي عربي آمن لملفاتك" description="نيبولا منصة تخزين سحابي عربية: ارفع ملفاتك بكل الامتدادات، شاركها بروابط خاصة، واحمِ حسابك بكابتشا Cloudflare واتصال مشفر.">
+  <Header />
+  <main id="main">
+    <!-- الهيرو -->
+    <section id="top" class="bg-surface">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24 grid gap-12 lg:grid-cols-2 items-center">
+        <div class="reveal">
+          <p class="inline-flex items-center gap-2 rounded-full bg-white border border-line px-3 py-1 text-sm font-semibold text-accent">
+            <Icon name="lucide:sparkles" class="w-4 h-4" aria-hidden="true" /> منصة عربية للتخزين السحابي
+          </p>
+          <h1 class="mt-6 text-4xl sm:text-5xl font-bold leading-tight">ملفاتك في مكان واحد،<br />تصل إليها من أي جهاز</h1>
+          <p class="mt-6 text-lg text-muted leading-8">ارفع مستنداتك وصورك وفيديوهاتك بكل الامتدادات، وشاركها بروابط خاصة تتحكم فيها أنت. حسابك محمي باتصال مشفر وكابتشا Cloudflare ضد الحسابات الوهمية.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="https://nebula.spcfy.eu/register" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-white font-bold hover:bg-primary-dark">
+              أنشئ حسابك مجاناً <Icon name="lucide:arrow-left" class="w-5 h-5" aria-hidden="true" />
+            </a>
+            <a href="#features" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white border border-line font-bold hover:bg-surface">اكتشف المزايا</a>
+          </div>
+          <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+            <li class="flex items-center gap-1"><Icon name="lucide:check" class="w-4 h-4 text-accent" aria-hidden="true" /> بلا بطاقة بنكية</li>
+            <li class="flex items-center gap-1"><Icon name="lucide:check" class="w-4 h-4 text-accent" aria-hidden="true" /> واجهة عربية كاملة</li>
+            <li class="flex items-center gap-1"><Icon name="lucide:check" class="w-4 h-4 text-accent" aria-hidden="true" /> يعمل على الهاتف والحاسوب</li>
+          </ul>
+        </div>
+        <div class="reveal">
+          <img src="/hero.svg" alt="رسم توضيحي للوحة ملفات نيبولا مع روابط مشاركة وحماية الحساب" width="640" height="480" class="w-full h-auto rounded-2xl border border-line bg-white" loading="eager" />
+        </div>
+      </div>
+    </section>
+
+    <!-- المزايا -->
+    <section id="features" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="text-3xl font-bold text-center">لماذا نيبولا؟</h2>
+        <p class="mt-4 text-center text-muted max-w-2xl mx-auto leading-8">ثلاث مزايا أساسية تجعل إدارة ملفاتك أبسط وأكثر أماناً، دون تعقيد أو إعدادات مرهقة.</p>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          {features.map((f) => (
+            <article class="rounded-2xl border border-line p-6 hover:shadow-md transition-shadow">
+              <span class="grid place-items-center w-12 h-12 rounded-xl bg-surface text-primary"><Icon name={f.icon} class="w-6 h-6" aria-hidden="true" /></span>
+              <h3 class="mt-4 text-xl font-bold">{f.title}</h3>
+              <p class="mt-2 text-muted leading-7">{f.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- حالات الاستعمال -->
+    <section id="use-cases" class="py-16 sm:py-24 bg-surface">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="text-3xl font-bold text-center">من يستعمل نيبولا؟</h2>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          {useCases.map((u) => (
+            <article class="rounded-2xl bg-white border border-line p-6">
+              <span class="grid place-items-center w-12 h-12 rounded-xl bg-surface text-accent"><Icon name={u.icon} class="w-6 h-6" aria-hidden="true" /></span>
+              <h3 class="mt-4 text-xl font-bold">{u.title}</h3>
+              <p class="mt-2 text-muted leading-7">{u.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- الآراء -->
+    <section id="testimonials" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="text-3xl font-bold text-center">ماذا يقول مستخدمونا؟</h2>
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          {testimonials.map((t) => (
+            <figure class="rounded-2xl border border-line p-6">
+              <Icon name="lucide:quote" class="w-6 h-6 text-accent" aria-hidden="true" />
+              <blockquote class="mt-3 leading-8">{t.text}</blockquote>
+              <figcaption class="mt-4">
+                <span class="font-bold block">{t.name}</span>
+                <span class="text-sm text-muted">{t.role}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- الأسعار -->
+    <section id="pricing" class="py-16 sm:py-24 bg-surface">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="text-3xl font-bold text-center">أسعار واضحة بلا مفاجآت</h2>
+        <p class="mt-4 text-center text-muted max-w-2xl mx-auto leading-8">ابدأ مجاناً اليوم. الخطة الموسعة قيد الإعداد، وسنعلن تفاصيلها هنا قبل إطلاقها دون أي التزام منك الآن.</p>
+        <div class="mt-12 grid gap-6 md:grid-cols-2 max-w-3xl mx-auto">
+          {plans.map((p) => (
+            <article class:list={['rounded-2xl bg-white border p-8', p.featured ? 'border-primary ring-2 ring-primary/20' : 'border-line']}>
+              <h3 class="text-xl font-bold">{p.name}</h3>
+              <p class="mt-4"><span class="text-4xl font-bold">{p.price}</span> <span class="text-muted">/ {p.period}</span></p>
+              <ul class="mt-6 space-y-3">
+                {p.points.map((pt) => <li class="flex items-start gap-2"><Icon name="lucide:check" class="w-5 h-5 text-accent shrink-0" aria-hidden="true" />{pt}</li>)}
+              </ul>
+              {p.featured
+                ? <button type="button" data-plan={p.name} class="plan-btn mt-8 w-full px-6 py-3 rounded-lg bg-primary text-white font-bold hover:bg-primary-dark">{p.cta}</button>
+                : <a href="https://nebula.spcfy.eu/register" class="mt-8 block text-center px-6 py-3 rounded-lg border border-primary text-primary font-bold hover:bg-surface">{p.cta}</a>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- التواصل -->
+    <section id="contact" class="py-16 sm:py-24">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <h2 class="text-3xl font-bold text-center">تواصل معنا</h2>
+        <p class="mt-4 text-center text-muted leading-8">سؤال عن المنصة أو طلب إشعار عند إطلاق الخطة الموسعة؟ اكتب لنا وسنرد عليك.</p>
+        <form id="contact-form" class="mt-10 rounded-2xl border border-line p-6 sm:p-8 space-y-5" novalidate>
+          <div>
+            <label for="name" class="block font-semibold mb-2">الاسم</label>
+            <input id="name" name="name" type="text" required minlength="2" autocomplete="name" class="w-full rounded-lg border border-line px-4 py-3" placeholder="اسمك الكامل" />
+          </div>
+          <div>
+            <label for="email" class="block font-semibold mb-2">البريد الإلكتروني</label>
+            <input id="email" name="email" type="email" required autocomplete="email" dir="ltr" class="w-full rounded-lg border border-line px-4 py-3 text-left" placeholder="name@example.com" />
+          </div>
+          <div>
+            <label for="message" class="block font-semibold mb-2">رسالتك</label>
+            <textarea id="message" name="message" required minlength="10" rows="5" class="w-full rounded-lg border border-line px-4 py-3" placeholder="اكتب سؤالك أو طلبك هنا"></textarea>
+          </div>
+          <p id="form-error" role="alert" class="hidden text-red-700 font-medium"></p>
+          <p id="form-success" role="status" class="hidden text-green-800 font-semibold bg-green-50 border border-green-200 rounded-lg px-4 py-3"></p>
+          <button type="submit" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-8 py-3 rounded-lg bg-primary text-white font-bold hover:bg-primary-dark">
+            إرسال الرسالة <Icon name="lucide:send" class="w-5 h-5 -scale-x-100" aria-hidden="true" />
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const errorBox = document.getElementById('form-error');
+    const successBox = document.getElementById('form-success');
+    document.querySelectorAll<HTMLButtonElement>('.plan-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const msg = document.getElementById('message') as HTMLTextAreaElement | null;
+        if (msg) msg.value = `أرجو إشعاري عند إطلاق الخطة ${btn.dataset.plan ?? ''} في نيبولا.`;
+        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('name')?.focus({ preventScroll: true });
+      });
+    });
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+      const message = String(data.get('message') ?? '').trim();
+      const showError = (text: string) => {
+        if (errorBox) { errorBox.textContent = text; errorBox.classList.remove('hidden'); }
+        successBox?.classList.add('hidden');
+      };
+      if (name.length < 2) return showError('المرجو إدخال اسمك.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('المرجو إدخال بريد إلكتروني صحيح.');
+      if (message.length < 10) return showError('رسالتك قصيرة جداً، اكتب 10 أحرف على الأقل.');
+      errorBox?.classList.add('hidden');
+      if (successBox) {
+        successBox.textContent = `شكراً ${name}، تم استلام رسالتك محلياً في هذا النموذج التجريبي. للتواصل الفعلي استعمل بريد المنصة الرسمي.`;
+        successBox.classList.remove('hidden');
+      }
+      form.reset();
+    });
+  </script>
+</Layout>
