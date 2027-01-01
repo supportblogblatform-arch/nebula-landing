@@ -1,0 +1,45 @@
+---
+import { Icon } from 'astro-icon/components';
+const links = [
+  { href: '#features', label: 'المزايا' },
+  { href: '#use-cases', label: 'حالات الاستعمال' },
+  { href: '#testimonials', label: 'آراء المستخدمين' },
+  { href: '#pricing', label: 'الأسعار' },
+  { href: '#contact', label: 'تواصل' },
+];
+---
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <a href="#top" class="flex items-center gap-2 font-bold text-lg" aria-label="نيبولا — الرئيسية">
+      <span class="grid place-items-center w-9 h-9 rounded-lg bg-primary text-white"><Icon name="lucide:cloud" class="w-5 h-5" aria-hidden="true" /></span>
+      نيبولا
+    </a>
+    <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-6 text-sm font-medium">
+      {links.map((l) => <a href={l.href} class="text-muted hover:text-ink">{l.label}</a>)}
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="https://nebula.spcfy.eu/login" class="px-4 py-2 rounded-lg font-semibold text-primary hover:bg-surface">تسجيل الدخول</a>
+      <a href="https://nebula.spcfy.eu/register" class="px-4 py-2 rounded-lg font-semibold bg-primary text-white hover:bg-primary-dark">إنشاء حساب</a>
+      <button id="menu-btn" class="md:hidden p-2 rounded-lg hover:bg-surface" aria-expanded="false" aria-controls="mobile-nav" aria-label="فتح القائمة">
+        <Icon name="lucide:menu" class="w-6 h-6" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+  <nav id="mobile-nav" aria-label="قائمة الهاتف" class="hidden md:hidden border-t border-line px-4 py-3">
+    <ul class="space-y-1">
+      {links.map((l) => <li><a href={l.href} class="block px-3 py-2 rounded-lg font-medium hover:bg-surface">{l.label}</a></li>)}
+    </ul>
+  </nav>
+</header>
+<script>
+  const btn = document.getElementById('menu-btn');
+  const nav = document.getElementById('mobile-nav');
+  btn?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+    nav.classList.add('hidden');
+    btn?.setAttribute('aria-expanded', 'false');
+  }));
+</script>
